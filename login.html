@@ -1,0 +1,40 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap section" style="max-width:520px; margin-top:32px;">
+    <h2 class="title3d" style="text-align:center">لوحة التحكم</h2>
+    <label>البريد الإلكتروني</label>
+    <input id="email" class="input" style="width:100%">
+    <label>كلمة المرور</label>
+    <input id="pass" type="password" class="input" style="width:100%">
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:10px;">
+      <button id="loginBtn" class="btn" style="background:var(--primary); color:#fff">دخول</button>
+      <a href="index.html" class="btn" style="text-decoration:none">العودة</a>
+    </div>
+    <div id="msg" style="text-align:center;margin-top:10px;opacity:.8"></div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js";
+    import { firebaseConfig } from './firebase-config.js';
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    await setPersistence(auth, browserLocalPersistence);
+    document.getElementById('loginBtn').onclick=async()=>{
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('pass').value.trim();
+      try{ await signInWithEmailAndPassword(auth,email,pass); location.href="control.html"; }
+      catch(e){ document.getElementById('msg').textContent = "خطأ: " + (e.message||e); }
+    };
+    onAuthStateChanged(auth,(u)=>{ if(u) location.href="control.html"; });
+  </script>
+</body>
+</html>

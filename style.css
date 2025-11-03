@@ -1,0 +1,31 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap');
+:root{ --primary:#1f4ad8; --text:#0a0d14; --text2:#4b5563; --bg:#ffffff; --tile:#f4f6fb; --muted:#6b7280; --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.08); --title-shadow: 0 2px 0 #d1d5db, 0 8px 18px rgba(0,0,0,.18); }
+*{box-sizing:border-box} html,body{height:100%} body{margin:0; font-family:'Tajawal', system-ui, Arial; background:var(--bg); color:var(--text);}
+.navbar{position:sticky; top:0; z-index:50; backdrop-filter: blur(8px); background: color-mix(in oklab, var(--bg) 82%, transparent); border-bottom:1px solid color-mix(in oklab, var(--tile) 70%, #0000)}
+.navbar .wrap{display:flex; align-items:center; justify-content:space-between; padding:10px 14px}
+.navlinks{display:flex; gap:16px}
+.navlinks a{color:var(--text); text-decoration:none; font-weight:800; padding:10px 14px; border-radius:12px}
+.navlinks a:hover{background:var(--tile)}
+.hero{position:relative; display:flex; align-items:center; justify-content:center; min-height:220px; text-align:center; background: var(--bg)}
+.title3d{font-weight:900; font-size: clamp(30px, 6vw, 56px); letter-spacing:.4px; color: var(--text); text-shadow: var(--title-shadow)}
+.wrap{ width:min(1120px, 92%); margin:0 auto; }
+.section{ background:var(--tile); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin:18px 0; }
+.honors-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.honor-card{ background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:16px; text-align:center; position:relative; overflow:hidden }
+.honor-card .bgimg{ position:absolute; inset:0; opacity:.15; background-position:center; background-size:cover }
+.honor-card .icon{ height:120px; display:flex; justify-content:center; align-items:center; position:relative; z-index:2 }
+.honor-card .name{ font-weight:900; margin-top:6px; color: var(--text); position:relative; z-index:2 }
+.honor-card .desc{ color: var(--text2); font-size:.96rem; position:relative; z-index:2 }
+.honor-card img.avatar{ width:100px; height:100px; border-radius:50%; object-fit:cover; box-shadow:0 8px 16px rgba(0,0,0,.15); border:3px solid #fff; margin-top:10px; position:relative; z-index:2 }
+.links-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:14px; }
+.link-tile{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border-radius:18px; padding:18px; text-decoration:none; background:linear-gradient(180deg, color-mix(in oklab, var(--primary) 90%, #fff), color-mix(in oklab, var(--primary) 52%, #000)); color:#fff; box-shadow: 0 10px 24px rgba(31,74,216,.25); transition: transform .18s ease, box-shadow .18s ease; }
+.link-tile:hover{ transform: translateY(-4px); box-shadow: 0 16px 36px rgba(31,74,216,.35); }
+.link-icon{ width:52px; height:52px; border-radius:14px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; font-size:26px }
+.link-title{ font-weight:800; text-align:center }
+.adsBox{ background:#fff; border-radius:18px; box-shadow:var(--shadow); padding:12px; display:flex; align-items:center; gap:12px }
+.adsBox img{ width:40px; height:40px; object-fit:cover; border-radius:10px }
+.adsBox .text{ color: var(--text); font-weight:700 }
+.footer{ text-align:center; color:#777; padding:40px 10px; font-size:.95rem }
+.input, .btn, input[type="file"]{ padding:12px; border-radius:12px; border:1px solid #e5e7eb; background:#fff; color:#111 }
+.btn{ cursor:pointer } .hidden{ display:none !important } .drag{ cursor: grab } .drag:active{ cursor: grabbing }

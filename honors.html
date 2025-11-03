@@ -1,0 +1,64 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحات الشرف</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="wrap">
+      <div></div>
+      <div class="navlinks">
+        <a href="index.html">الرئيسية</a>
+        <a href="honors.html">لوحات الشرف</a>
+        <a href="control.html">لوحة التحكم</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section class="section">
+      <h3 style="margin-top:0">لوحات الشرف</h3>
+      <div id="honorsGrid" class="honors-grid"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-database.js";
+    import { firebaseConfig } from './firebase-config.js';
+    import { trophySVG, shieldSVG, starSVG, crownSVG, medalSVG } from './icons.js';
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const grid = document.getElementById('honorsGrid');
+
+    function cardFor(b){
+      const card=document.createElement('div'); card.className='honor-card';
+      if(b.imageUrl){ const bg=document.createElement('div'); bg.className='bgimg'; bg.style.backgroundImage=`url(${b.imageUrl})`; card.appendChild(bg); }
+      const iconBox=document.createElement('div'); iconBox.className='icon';
+      const color=b.iconColor || getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#1f4ad8';
+      let svg=shieldSVG(color);
+      if(b.icon==='trophy') svg=trophySVG(color); else if(b.icon==='star') svg=starSVG(color); else if(b.icon==='crown') svg=crownSVG(color); else if(b.icon==='medal') svg=medalSVG(color);
+      const w=document.createElement('div'); w.innerHTML=svg;
+      if(b.style==='glass'){ w.style.filter='drop-shadow(0 10px 20px rgba(0,0,0,.2))'; w.style.opacity='.95'; }
+      if(b.style==='neon'){ w.style.filter='drop-shadow(0 0 14px '+color+')'; }
+      if(b.style==='crystal'){ w.style.filter='drop-shadow(0 14px 22px rgba(0,0,0,.25)) saturate(1.2) contrast(1.1)'; }
+      if(b.style==='gold'){ w.style.filter='drop-shadow(0 10px 20px rgba(202,165,69,.45))'; }
+      iconBox.appendChild(w); card.appendChild(iconBox);
+      const name=document.createElement('div'); name.className='name'; name.textContent=b.title||'تكريم';
+      const desc=document.createElement('div'); desc.className='desc'; desc.textContent=[b.center,b.members].filter(Boolean).join(' — ');
+      card.append(name,desc);
+      return card;
+    }
+
+    onValue(ref(db,'honor'), snap=>{
+      const obj=snap.val()||{}; const list=Object.values(obj);
+      grid.innerHTML='';
+      list.forEach(b=> grid.appendChild(cardFor(b)));
+    });
+  </script>
+</body>
+</html>
